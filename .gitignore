@@ -1,4 +1,5 @@
 sorgente/build/
+sorgente-adulti-minori/build/
 __pycache__/
 node_modules/
 .env

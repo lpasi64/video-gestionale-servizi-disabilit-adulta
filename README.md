@@ -4,6 +4,8 @@ Video promozionale (2:25, 1920×1080, voce narrante e musica, senza sottotitoli)
 
 Persone, nomi e servizi nel video sono di esempio.
 
+C'è anche una **seconda versione, per adulti e minori** (`PdV-APP_GestICare_adulti-e-minori.mp4`, sorgenti in `sorgente-adulti-minori/`). È lo stesso video, con in più una menzione degli altri destinatari: il titolo cita i servizi educativi e riabilitativi per i minori, una scena mostra la scelta del questionario nell'app (ICF-ADAT per gli adulti, ICF-VR per le disabilità complesse, ICF-Scuola per bambini e ragazzi) e nel gestionale compaiono anche minori e servizi per l'età evolutiva. Chiude con il logo GestICare.
+
 La pagina animata, con voce e musica, si guarda anche online: [GestICare · Servizi per la disabilità adulta](https://claude.ai/artifact/6YxgmRvZTfNs5Rdw4QJBPm).
 
 - `PdV-APP_GestICare_disabilita-adulta.mp4`: il video finito.
@@ -13,7 +15,7 @@ La pagina animata, con voce e musica, si guarda anche online: [GestICare · Serv
 
 ## Rigenerare il video
 
-Servono Python 3 con `edge-tts` e `numpy`, Node con Playwright e Chromium, e `ffmpeg`. Dalla cartella `sorgente`:
+Servono Python 3 con `edge-tts` e `numpy`, Node con Playwright e Chromium, e `ffmpeg`. Dalla cartella `sorgente` (per la seconda versione, da `sorgente-adulti-minori`, con gli stessi script di `../sorgente/strumenti/` e il nome del file finale cambiato):
 
 ```bash
 python3 strumenti/genera_voce.py

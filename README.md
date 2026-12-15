@@ -4,8 +4,10 @@ Video promozionale (2:25, 1920×1080, voce narrante e musica, senza sottotitoli)
 
 Persone, nomi e servizi nel video sono di esempio.
 
+La pagina animata, con voce e musica, si guarda anche online: [GestICare · Servizi per la disabilità adulta](https://claude.ai/artifact/6YxgmRvZTfNs5Rdw4QJBPm).
+
 - `PdV-APP_GestICare_disabilita-adulta.mp4`: il video finito.
-- `sorgente/video.html` e `sorgente/timeline.js`: la pagina animata; aperta in un browser si riproduce da sola.
+- `sorgente/video.html`, `sorgente/timeline.js` e `sorgente/audio/narrazione.mp3`: la pagina animata con la sua traccia audio; aperta in un browser parte con il pulsante «Guarda il video».
 - `sorgente/narr.json`: i testi della voce, una frase per scena; `sorgente/scenedur.json`: la durata di ogni scena in secondi.
 - `sorgente/strumenti/`: gli script per rigenerare voce, musica e video.
 

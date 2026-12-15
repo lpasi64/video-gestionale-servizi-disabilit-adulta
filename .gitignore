@@ -1,0 +1,4 @@
+sorgente/build/
+__pycache__/
+node_modules/
+.env

@@ -1,1 +1,32 @@
-# video-gestionale-servizi-disabilit-adulta
+# Video: gestionale per i servizi alla disabilità adulta
+
+Video promozionale (2:25, 1920×1080, voce narrante e musica, senza sottotitoli) per centri diurni, comunità alloggio e servizi residenziali. Mostra il colloquio ICF-ADAT su [app.progettodivita.org](https://app.progettodivita.org) e la bozza di progetto («Già disponibile · si prova oggi»), poi il gestionale GestICare con cartella, diario dettato dall'educatore e verifiche («In costruzione · con gli enti pilota»), le quattro garanzie e i tre modi di adozione.
+
+Persone, nomi e servizi nel video sono di esempio.
+
+- `PdV-APP_GestICare_disabilita-adulta.mp4`: il video finito.
+- `sorgente/video.html` e `sorgente/timeline.js`: la pagina animata; aperta in un browser si riproduce da sola.
+- `sorgente/narr.json`: i testi della voce, una frase per scena; `sorgente/scenedur.json`: la durata di ogni scena in secondi.
+- `sorgente/strumenti/`: gli script per rigenerare voce, musica e video.
+
+## Rigenerare il video
+
+Servono Python 3 con `edge-tts` e `numpy`, Node con Playwright e Chromium, e `ffmpeg`. Dalla cartella `sorgente`:
+
+```bash
+python3 strumenti/genera_voce.py
+```
+
+```bash
+python3 strumenti/musica_e_mix.py
+```
+
+```bash
+node strumenti/registra_video.js
+```
+
+```bash
+ffmpeg -y -i build/silent.mp4 -i build/mix.wav -af "loudnorm=I=-16:TP=-1.5:LRA=11" -c:v copy -c:a aac -b:a 192k -ar 48000 -shortest ../PdV-APP_GestICare_disabilita-adulta.mp4
+```
+
+Se si cambiano i testi in `narr.json`, le durate in `scenedur.json` vanno aggiornate a mano: in questa versione ogni scena dura quanto la sua frase più 1,6 secondi circa (vedi `build/vodur.json`).

@@ -121,7 +121,7 @@ addEventListener('resize',fit); fit();
 window.renderAt=t=>render(t); window.TOTAL=DUR; window.STARTS=ST;
 if(location.hash==='#capture'){ document.body.classList.add('capture'); render(0); }
 else{
-  const au=new Audio('audio/narrazione.mp3'); au.preload='auto';
+  const au=new Audio(window.AUDIO_SRC||'audio/narrazione.mp3'); au.preload='auto';
   let t0=performance.now(),paused=true,pt=0,ended=false,useAudio=true,started=false;
   const clock=()=> (useAudio&&!au.paused&&au.currentTime>0) ? au.currentTime : (performance.now()-t0)/1000;
   const play=()=>{ started=true; paused=false; ended=false; t0=performance.now()-pt*1000; $('pp').textContent='⏸ Pausa'; $('start').style.display='none';

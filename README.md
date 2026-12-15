@@ -34,3 +34,21 @@ ffmpeg -y -i build/silent.mp4 -i build/mix.wav -af "loudnorm=I=-16:TP=-1.5:LRA=1
 ```
 
 Se si cambiano i testi in `narr.json`, le durate in `scenedur.json` vanno aggiornate a mano: in questa versione ogni scena dura quanto la sua frase più 1,6 secondi circa (vedi `build/vodur.json`).
+
+### Versione con voce registrata
+
+`PdV-APP_GestICare_adulti-e-minori_voce-registrata.mp4` (3:11) è la versione per adulti e minori letta da una voce registrata, con una musica di sottofondo diversa (pianoforte elettrico, generata da `sorgente/strumenti/musica_b_e_mix.py`). Il testo letto è quello di `sorgente-adulti-minori/copione-voce.md`, con piccole variazioni. La pagina online ora usa questa voce.
+
+- `sorgente-adulti-minori/audio/narrazione-voce-registrata.mp3`: voce e musica già mescolate.
+- `sorgente-adulti-minori/scenedur-voce-registrata.json`: la durata delle scene sul ritmo della voce; le animazioni vengono allungate o accorciate scena per scena.
+- `sorgente-adulti-minori/voce-registrata.js`: da includere nella pagina prima di `timeline.js` per usare la voce registrata.
+
+Per registrare il video con questa voce, da `sorgente-adulti-minori`:
+
+```bash
+SCN2=scenedur-voce-registrata.json node ../sorgente/strumenti/registra_video.js
+```
+
+```bash
+ffmpeg -y -i build/silent.mp4 -i audio/narrazione-voce-registrata.mp3 -c:v copy -c:a aac -b:a 192k -ar 48000 -shortest ../PdV-APP_GestICare_adulti-e-minori_voce-registrata.mp4
+```

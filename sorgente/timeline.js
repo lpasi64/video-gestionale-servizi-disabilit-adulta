@@ -112,7 +112,20 @@ function fit(){ const s=Math.min(innerWidth/1920,innerHeight/1080),st=$('stage')
 addEventListener('resize',fit); fit();
 window.renderAt=t=>render(t); window.TOTAL=DUR; window.STARTS=ST;
 if(location.hash==='#capture'){ document.body.classList.add('capture'); render(0); }
-else{ let t0=performance.now(),paused=false,pt=0;
-  $('pp').onclick=()=>{paused=!paused; if(!paused) t0=performance.now()-pt*1000; $('pp').textContent=paused?'▶ Riprendi':'⏸ Pausa';};
-  $('rs').onclick=()=>{t0=performance.now();paused=false;$('pp').textContent='⏸ Pausa';};
-  (function loop(){ if(!paused) pt=((performance.now()-t0)/1000)%DUR; render(pt); $('tm').textContent=pt.toFixed(1)+' / '+DUR.toFixed(0)+' s'; requestAnimationFrame(loop); })(); }
+else{
+  const au=new Audio('audio/narrazione.mp3'); au.preload='auto';
+  let t0=performance.now(),paused=true,pt=0,ended=false,useAudio=true,started=false;
+  const clock=()=> (useAudio&&!au.paused&&au.currentTime>0) ? au.currentTime : (performance.now()-t0)/1000;
+  const play=()=>{ started=true; paused=false; ended=false; t0=performance.now()-pt*1000; $('pp').textContent='⏸ Pausa'; $('start').style.display='none';
+    if(useAudio){ try{ au.currentTime=pt; }catch(e){} au.play().catch(()=>{}); } };
+  const pause=()=>{ paused=true; au.pause(); $('pp').textContent='▶ Riprendi'; };
+  $('go').onclick=()=>{ if(ended) pt=0; play(); };
+  $('pp').onclick=()=>{ paused?play():pause(); };
+  $('rs').onclick=()=>{ pt=0; play(); };
+  $('mu').onclick=()=>{ useAudio=!useAudio; $('mu').textContent=useAudio?'🔊 Audio':'🔇 Muto'; if(useAudio&&!paused){ au.currentTime=pt; au.play().catch(()=>{}); } else au.pause(); };
+  (function loop(){
+    if(!paused){ pt=clock(); if(pt>=DUR){ pt=DUR-0.01; pause(); ended=true; $('go').textContent='↺ Rivedi il video'; $('start').style.display='flex'; } }
+    render(started?pt:3.5); $('tm').textContent=Math.floor(pt/60)+':'+String(Math.floor(pt%60)).padStart(2,'0')+' / '+Math.floor(DUR/60)+':'+String(Math.floor(DUR%60)).padStart(2,'0');
+    requestAnimationFrame(loop); })();
+  $('pp').textContent='▶ Riproduci';
+}

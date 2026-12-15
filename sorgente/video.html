@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>GestICare · Servizi per la disabilità adulta</title>
+<meta name="claude:search" content="Video animato di presentazione, con voce narrante, di un gestionale per centri diurni e comunità alloggio per persone adulte con disabilità. Mostra il colloquio di valutazione ICF, la bozza del progetto personalizzato, il diario giornaliero dettato dall'educatore e la verifica del progetto. Schermate di un'applicazione in verde petrolio su fondo chiaro, riprodotte come una demo di prodotto.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --teal:#0f766e; --teal2:#14b8a6; --tealbg:#e6f4f1; --ink:#0f172a; --mut:#64748b; --line:#e2e8f0;
@@ -73,7 +77,12 @@
   .check{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--teal2);color:#fff;align-items:center;justify-content:center;font-size:19px;font-weight:800}
   #ctrl{position:fixed;left:12px;bottom:12px;z-index:100;font:14px Inter,sans-serif;color:#cbd5e1;display:flex;gap:10px;align-items:center}
   #ctrl button{background:#1e293b;color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}
-  body.capture #ctrl{display:none}
+  body.capture #ctrl,body.capture #start{display:none}
+  #ctrl button:focus-visible,#start button:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+  #ctrl button{min-height:44px}
+  #start{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16vh;background:rgba(11,18,32,.55)}
+  #start button{font:700 22px Inter,system-ui,sans-serif;background:#14b8a6;color:#0b1220;border:0;border-radius:999px;padding:18px 34px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  #start p{color:#e2e8f0;font:15px Inter,system-ui,sans-serif;text-align:center;margin:14px 0 0}
 </style>
 </head>
 <body>
@@ -378,7 +387,8 @@
 <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z" fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/></svg>
 </div>
 
-<div id="ctrl"><button id="pp">⏸ Pausa</button><button id="rs">↺ Ricomincia</button><span id="tm"></span></div>
+<div id="ctrl"><button id="pp">⏸ Pausa</button><button id="rs">↺ Ricomincia</button><button id="mu">🔊 Audio</button><span id="tm"></span></div>
+<div id="start"><div><button id="go">▶ Guarda il video</button><p>2 minuti e mezzo, con voce narrante</p></div></div>
 
 <script src="timeline.js"></script>
 </body>

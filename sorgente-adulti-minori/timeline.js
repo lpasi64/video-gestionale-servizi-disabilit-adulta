@@ -1,7 +1,12 @@
 const SCN=[13.48, 7.32, 11.03, 10.05, 12.15, 16.86, 5.08, 8.07, 8.89, 7.0, 11.94, 10.58, 18.53, 7.62, 13.81];
 // scene starts
 const ST=[0]; for(const d of SCN) ST.push(ST[ST.length-1]+d);
-const DUR=ST[ST.length-1];
+// durate effettive delle scene: con la voce registrata (window.SCN2) le scene si allungano
+// e il tempo dentro ogni scena viene scalato, così le animazioni restano a tempo con la voce
+const SCN2=(window.SCN2&&window.SCN2.length===SCN.length)?window.SCN2:SCN;
+const ST2=[0]; for(const d of SCN2) ST2.push(ST2[ST2.length-1]+d);
+const DUR=ST2[ST2.length-1];
+function toBase(t){ let i=ST2.findIndex((x,k)=>t>=x&&t<ST2[k+1]); if(i<0) return t>=DUR?ST[ST.length-1]-0.001:0; return ST[i]+(t-ST2[i])*SCN[i]/SCN2[i]; }
 const $ = id => document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
@@ -35,7 +40,7 @@ function chart(u){ const k=seg(u,1,4.5),H=300,pad=50,bw=90,max=10; let s=`<line 
    if(kk>0.9) s+=`<text x="${x+bw/2}" y="${H-50-h}" font-size="24" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Inter">${v}</text>`; });
   $('chart').innerHTML=s; $('nnote').textContent=Math.round(23*ease(k)); }
 
-function render(t){
+function render(t2){ const t=toBase(t2);
   // group opacity
   const op={}; let active=null;
   for(const [el,a,b] of G){ const ta=ST[a],tb=ST[b+1]; const o=win(t,ta,tb,0.45); op[el]=Math.max(op[el]||0,o); if(t>=ta&&t<tb) active={el,a,u:t-ta}; }
@@ -99,7 +104,7 @@ function render(t){
   u=t-ST[13]; [0.3,1.9,3.6].forEach((a,i)=>rise('ad'+(i+1),u,a,0.6,30));
   // closing
   u=t-ST[14]; rise('s8chips',u,1.6,0.7,14);
-  $('s8').style.opacity=Math.min(op['s8'], 1-seg(t,DUR-1.2,DUR));
+  $('s8').style.opacity=Math.min(op['s8'], 1-seg(t,ST[ST.length-1]-1.2,ST[ST.length-1]));
   cursor(t);
 }
 function cursor(t){
